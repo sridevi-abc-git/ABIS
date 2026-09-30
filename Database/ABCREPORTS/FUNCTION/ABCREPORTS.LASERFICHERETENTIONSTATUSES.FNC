@@ -64,7 +64,7 @@ BEGIN
                                                   tostatus
                                          FROM extension.jobstatuschange_t jsc
                                         WHERE TRUNC(jsc.effectivestartdate) BETWEEN ld_start AND ld_end
-                                          AND jsc.statusname NOT IN ('ACTIVE')  -- CHANGES MADE FOR NON ACTIVE STATUS
+                                          AND jsc.statusname IN ('CANCEL','WTHDRN','NREN','AUTREV','VOIDED','DENIED')  -- CHANGES MADE FOR NON ACTIVE STATUS
                                      ORDER BY jsc.jobid, effectivestartdate) y
                               WHERE def IN ('j_LicenseType', 'o_PrimaryLicenseType')
                              UNION
@@ -99,7 +99,7 @@ BEGIN
                                         licapp
                                FROM sitespecific.sltstatuschange_t slt
                               WHERE TRUNC(slt.effectivestartdate) BETWEEN ld_start AND ld_end
-                                AND slt.statusname NOT IN ('ACTIVE')))  -- Changes made by sri for non active status.
+                                AND slt.statusname  IN ('CANCEL','WTHDRN','NREN','AUTREV','VOIDED','DENIED')))  -- Changes made by sri for non active status.
             SELECT    license_num
                    || ',"'
                    || license_type_code
@@ -128,10 +128,11 @@ BEGIN
                            ON jsc.jobid = a.objectid
                     ORDER BY
                         1,
-                        6,
-                        2,
-                        7,
-                        5))
+                   --     6,
+                        2
+                     --   7,
+                    --    5
+                        ))
     LOOP
         lv_csv_row   :=
                REGEXP_REPLACE(rec.info, '[[:cntrl:]]', '')
