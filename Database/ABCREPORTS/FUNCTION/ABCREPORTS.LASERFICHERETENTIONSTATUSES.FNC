@@ -1,9 +1,5 @@
-CREATE OR REPLACE FUNCTION ABCREPORTS.LaserficheRetentionStatuses(p_parms IN OUT t_parameters, p_status_ind IN OUT VARCHAR2)
-    RETURN BLOB
-IS
-
---CREATE OR REPLACE FUNCTION LaserficheRetentionStatuses RETURN NUMBER IS
---tmpVar NUMBER;
+CREATE OR REPLACE FUNCTION ABCREPORTS.LaserficheRetentionStatuses RETURN NUMBER IS
+tmpVar NUMBER;
 /******************************************************************************
    NAME:       LaserficheRetentionStatuses
    PURPOSE:    
@@ -11,20 +7,19 @@ IS
    REVISIONS:
    Ver        Date        Author           Description
    ---------  ----------  ---------------  ------------------------------------
-   1.0        9/28/2026   SSoundararajan       1. Created this function.
+   1.0        10/2/2026   SSoundararajan       1. Created this function.
 
    NOTES:
 
    Automatically available Auto Replace Keywords:
       Object Name:     LaserficheRetentionStatuses
-      Sysdate:         9/28/2026
-      Date and Time:   9/28/2026, 2:12:42 PM, and 9/28/2026 2:12:42 PM
+      Sysdate:         10/2/2026
+      Date and Time:   10/2/2026, 12:40:40 PM, and 10/2/2026 12:40:40 PM
       Username:        SSoundararajan (set in TOAD Options, Procedure Editor)
       Table Name:       (set in the "New PL/SQL Object" dialog)
 
 ******************************************************************************/
- 
-    --  Main process
+  --  Main process
     -- ************************************************************************
     lblob_csv    BLOB;
     ld_start     DATE;
