@@ -1,5 +1,6 @@
-CREATE OR REPLACE FUNCTION ABCREPORTS.LaserficheRetentionStatuses RETURN NUMBER IS
-tmpVar NUMBER;
+CREATE OR REPLACE FUNCTION ABCREPORTS.LaserficheRetentionStatuses(p_parms IN OUT t_parameters, p_status_ind IN OUT VARCHAR2)
+    RETURN BLOB
+IS
 /******************************************************************************
    NAME:       LaserficheRetentionStatuses
    PURPOSE:    
