@@ -54,14 +54,16 @@ BEGIN
                                                       (SELECT MAX(x.jobstatuschangeid)
                                                          FROM extension.jobstatuschange_t x
                                                         WHERE x.jobid = jsc.jobid
-                                                          AND x.effectiveenddate = jsc.effectivestartdate))
+                                                    AND x.effectiveenddate = jsc.effectivestartdate))  
                                                   fromstatus,
                                               jsc.statusname
                                                   tostatus
                                          FROM extension.jobstatuschange_t jsc
-                                        WHERE TRUNC(jsc.effectivestartdate) BETWEEN ld_start AND ld_end
+                                    --    WHERE TRUNC(jsc.effectivestartdate) BETWEEN ld_start AND ld_end        by sri  oct2,2026
+                                     WHERE TRUNC(jsc.effectiveenddate) BETWEEN ld_start AND ld_end
                                           AND jsc.statusname IN ('CANCEL','WTHDRN','NREN','AUTREV','VOIDED','DENIED')  -- CHANGES MADE FOR NON ACTIVE STATUS
-                                     ORDER BY jsc.jobid, effectivestartdate) y
+                                  --   ORDER BY jsc.jobid, effectivestartdate) y                  by sri  oct 2
+                                   ORDER BY jsc.jobid, effectiveenddate) y
                               WHERE def IN ('j_LicenseType', 'o_PrimaryLicenseType')
                              UNION
                              SELECT CASE api.pkg_columnquery.VALUE(slt.fromobjectid, 'ObjectDefName')
@@ -94,7 +96,9 @@ BEGIN
                                     END
                                         licapp
                                FROM sitespecific.sltstatuschange_t slt
-                              WHERE TRUNC(slt.effectivestartdate) BETWEEN ld_start AND ld_end
+                            --  WHERE TRUNC(slt.effectivestartdate) BETWEEN ld_start AND ld_end    by sri oct 2
+      WHERE TRUNC(slt.effectiveenddate) BETWEEN ld_start AND ld_end
+
                                 AND slt.statusname  IN ('CANCEL','WTHDRN','NREN','AUTREV','VOIDED','DENIED')))  -- Changes made by sri for non active status.
             SELECT    license_num
                    || ',"'
@@ -123,9 +127,9 @@ BEGIN
                            JOIN jsc
                            ON jsc.jobid = a.objectid
                     ORDER BY
-                        1,
+                        1
                    --     6,
-                        2
+                     --   2                              By sri on Oct 2 2026
                      --   7,
                     --    5
                         ))
