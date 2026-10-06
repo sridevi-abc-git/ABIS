@@ -56,8 +56,15 @@ BEGIN
                                                         WHERE x.jobid = jsc.jobid
                                                     AND x.effectiveenddate = jsc.effectivestartdate))  
                                                   fromstatus,
-                                              jsc.statusname
-                                                  tostatus
+                         --                     jsc.statusname  tostatus                                By sri on october6 th.
+                                  (SELECT statusname
+                                                 FROM extension.jobstatuschange_t ssh3
+                                                WHERE ssh3.jobstatuschangeid =
+                                                      (SELECT MAX(y.jobstatuschangeid)
+                                                         FROM extension.jobstatuschange_t y
+                                                        WHERE y.jobid = jsc.jobid
+                                    AND y.effectivestartdate = jsc.statusdate and y.mostrecent='Y')) tostatus  -- added by sri
+                                                                 
                                          FROM extension.jobstatuschange_t jsc
                                     --    WHERE TRUNC(jsc.effectivestartdate) BETWEEN ld_start AND ld_end        by sri  oct2,2026
                                      WHERE TRUNC(jsc.effectiveenddate) BETWEEN ld_start AND ld_end
@@ -88,8 +95,15 @@ BEGIN
                                               WHERE x.relationshipid = slt.relationshipid
                                                 AND x.effectiveenddate = slt.effectivestartdate))
                                         fromstatus,
-                                    slt.statusname
-                                        tostatus,
+                                --    slt.statusname   tostatus,
+                                  (SELECT statusname
+                                                 FROM extension.jobstatuschange_t ssh3
+                                                WHERE ssh3.jobstatuschangeid =
+                                                      (SELECT MAX(y.jobstatuschangeid)
+                                                         FROM extension.jobstatuschange_t y
+                                                        WHERE y.jobid = slt.jobid
+                                    AND y.effectivestartdate = slt.statusdate and y.mostrecent='Y')) tostatus,  --added by sri
+                                
                                     CASE api.pkg_columnquery.VALUE(slt.fromobjectid, 'ObjectDefName')
                                         WHEN 'o_PrimaryLicenseType' THEN 'App'
                                         ELSE 'Lic'
