@@ -95,7 +95,7 @@ BEGIN
                                               WHERE x.relationshipid = slt.relationshipid
                                                 AND x.effectiveenddate = slt.effectivestartdate))
                                         fromstatus,
-                                -   slt.statusname   tostatus,
+                                - --  slt.statusname   tostatus,
 --                                 (SELECT statusname
 --                                       FROM sitespecific.sltstatuschange_t ssh2
 --                                      WHERE ssh2.sltstatuschangeid =
@@ -106,13 +106,13 @@ BEGIN
 --                                        tostatus,
                                 
                                 
---                                  (SELECT statusname
---                                                 FROM extension.jobstatuschange_t ssh3
---                                                WHERE ssh3.jobstatuschangeid =
---                                                      (SELECT MAX(y.jobstatuschangeid)
---                                                         FROM extension.jobstatuschange_t y
---                                                        WHERE y.jobid = jsc.jobid
---                                    AND y.effectivestartdate = jsc.statusdate and y.mostrecent='Y')) tostatus,
+                                  (SELECT statusname
+                                                 FROM extension.jobstatuschange_t ssh3
+                                                WHERE ssh3.jobstatuschangeid =
+                                                      (SELECT MAX(y.jobstatuschangeid)
+                                                         FROM extension.jobstatuschange_t y
+                                                        WHERE y.jobid = jsc.jobid
+                                    AND y.effectivestartdate = ssh3.statusdate and y.mostrecent='Y')) tostatus,
                                     
                                     
                                 
