@@ -95,15 +95,15 @@ BEGIN
                                               WHERE x.relationshipid = slt.relationshipid
                                                 AND x.effectiveenddate = slt.effectivestartdate))
                                         fromstatus,
-                                --    slt.statusname   tostatus,
-                                 (SELECT statusname
-                                       FROM sitespecific.sltstatuschange_t ssh2
-                                      WHERE ssh2.sltstatuschangeid =
-                                            (SELECT MAX(x.sltstatuschangeid)
-                                               FROM sitespecific.sltstatuschange_t x
-                                              WHERE x.relationshipid = slt.relationshipid
-                                                AND x.effectiveenddate = slt.statusdate))
-                                        tostatus,
+                                -   slt.statusname   tostatus,
+--                                 (SELECT statusname
+--                                       FROM sitespecific.sltstatuschange_t ssh2
+--                                      WHERE ssh2.sltstatuschangeid =
+--                                            (SELECT MAX(x.sltstatuschangeid)
+--                                               FROM sitespecific.sltstatuschange_t x
+--                                              WHERE x.relationshipid = slt.relationshipid
+--                                                AND x.effectiveenddate = slt.statusdate))
+--                                        tostatus,
                                 
                                 
 --                                  (SELECT statusname
