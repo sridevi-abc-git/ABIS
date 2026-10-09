@@ -95,25 +95,17 @@ BEGIN
                                               WHERE x.relationshipid = slt.relationshipid
                                                 AND x.effectiveenddate = slt.effectivestartdate))
                                         fromstatus,
-                                - --  slt.statusname   tostatus,
---                                 (SELECT statusname
---                                       FROM sitespecific.sltstatuschange_t ssh2
---                                      WHERE ssh2.sltstatuschangeid =
---                                            (SELECT MAX(x.sltstatuschangeid)
---                                               FROM sitespecific.sltstatuschange_t x
---                                              WHERE x.relationshipid = slt.relationshipid
---                                                AND x.effectiveenddate = slt.statusdate))
---                                        tostatus,
+                                  slt.statusname   tostatus,
+                           
                                 
                                 
-                                  (SELECT statusname
-                                                 FROM extension.jobstatuschange_t ssh3
-                                                WHERE ssh3.jobstatuschangeid =
-                                                      (SELECT MAX(y.jobstatuschangeid)
-                                                         FROM extension.jobstatuschange_t y
-                                                        WHERE y.jobid = jsc.jobid
-                                    AND y.effectivestartdate = ssh3.statusdate and y.mostrecent='Y')) tostatus,
-                                    
+--                                  (SELECT statusname
+--                                                 FROM extension.jobstatuschange_t ssh3
+--                                                WHERE ssh3.jobstatuschangeid =
+--                                                      (SELECT MAX(y.jobstatuschangeid)
+--                                                         FROM extension.jobstatuschange_t y
+--                                                        WHERE y.jobid = jsc.jobid
+--                                    AND y.effectivestartdate = ssh3.statusdate and y.mostrecent='Y')) tostatus,                                    
                                     
                                 
                                     CASE api.pkg_columnquery.VALUE(slt.fromobjectid, 'ObjectDefName')
@@ -122,8 +114,8 @@ BEGIN
                                     END
                                         licapp
                                FROM sitespecific.sltstatuschange_t slt
-                            --  WHERE TRUNC(slt.effectivestartdate) BETWEEN ld_start AND ld_end    by sri oct 2
-      WHERE TRUNC(slt.effectiveenddate) BETWEEN ld_start AND ld_end
+                             WHERE TRUNC(slt.effectivestartdate) BETWEEN ld_start AND ld_end   --   by sri oct 2
+    --  WHERE TRUNC(slt.effectiveenddate) BETWEEN ld_start AND ld_end
 
                                 AND slt.statusname  IN ('CANCEL','WTHDRN','NREN','AUTREV','VOIDED','DENIED')))  -- Changes made by sri for non active status.
             SELECT    license_num
