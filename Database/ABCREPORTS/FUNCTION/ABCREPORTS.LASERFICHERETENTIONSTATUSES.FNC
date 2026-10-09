@@ -56,14 +56,14 @@ BEGIN
                                                         WHERE x.jobid = jsc.jobid
                                                     AND x.effectiveenddate = jsc.effectivestartdate))  
                                                   fromstatus,
-                         --                     jsc.statusname  tostatus                                By sri on october6 th.
-                                  (SELECT statusname
-                                                 FROM extension.jobstatuschange_t ssh3
-                                                WHERE ssh3.jobstatuschangeid =
-                                                      (SELECT MAX(y.jobstatuschangeid)
-                                                         FROM extension.jobstatuschange_t y
-                                                        WHERE y.jobid = jsc.jobid
-                                    AND y.effectivestartdate = jsc.statusdate and y.mostrecent='Y')) tostatus
+                                             jsc.statusname  tostatus                             --   By sri on october6 th.
+--                                  (SELECT statusname
+--                                                 FROM extension.jobstatuschange_t ssh3
+--                                                WHERE ssh3.jobstatuschangeid =
+--                                                      (SELECT MAX(y.jobstatuschangeid)
+--                                                         FROM extension.jobstatuschange_t y
+--                                                        WHERE y.jobid = jsc.jobid
+--                                    AND y.effectivestartdate = jsc.statusdate and y.mostrecent='Y')) tostatus
                                                                  
                                          FROM extension.jobstatuschange_t jsc
                                     --    WHERE TRUNC(jsc.effectivestartdate) BETWEEN ld_start AND ld_end        by sri  oct2,2026
