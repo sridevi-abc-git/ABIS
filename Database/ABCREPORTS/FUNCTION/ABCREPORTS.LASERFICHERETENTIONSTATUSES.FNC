@@ -1,6 +1,9 @@
 CREATE OR REPLACE FUNCTION ABCREPORTS.LaserficheRetentionStatuses(p_parms IN OUT t_parameters, p_status_ind IN OUT VARCHAR2)
     RETURN BLOB
 IS
+
+--CREATE OR REPLACE FUNCTION LaserficheRetentionStatuses RETURN NUMBER IS
+--tmpVar NUMBER;
 /******************************************************************************
    NAME:       LaserficheRetentionStatuses
    PURPOSE:    
@@ -8,19 +11,20 @@ IS
    REVISIONS:
    Ver        Date        Author           Description
    ---------  ----------  ---------------  ------------------------------------
-   1.0        10/2/2026   SSoundararajan       1. Created this function.
+   1.0        9/28/2026   SSoundararajan       1. Created this function.
 
    NOTES:
 
    Automatically available Auto Replace Keywords:
       Object Name:     LaserficheRetentionStatuses
-      Sysdate:         10/2/2026
-      Date and Time:   10/2/2026, 12:40:40 PM, and 10/2/2026 12:40:40 PM
+      Sysdate:         9/28/2026
+      Date and Time:   9/28/2026, 2:12:42 PM, and 9/28/2026 2:12:42 PM
       Username:        SSoundararajan (set in TOAD Options, Procedure Editor)
       Table Name:       (set in the "New PL/SQL Object" dialog)
 
 ******************************************************************************/
-  --  Main process
+ 
+    --  Main process
     -- ************************************************************************
     lblob_csv    BLOB;
     ld_start     DATE;
@@ -54,23 +58,14 @@ BEGIN
                                                       (SELECT MAX(x.jobstatuschangeid)
                                                          FROM extension.jobstatuschange_t x
                                                         WHERE x.jobid = jsc.jobid
-                                                    AND x.effectiveenddate = jsc.effectivestartdate))  
+                                                          AND x.effectiveenddate = jsc.effectivestartdate))
                                                   fromstatus,
-                                             jsc.statusname  tostatus                             --   By sri on october6 th.
---                                  (SELECT statusname
---                                                 FROM extension.jobstatuschange_t ssh3
---                                                WHERE ssh3.jobstatuschangeid =
---                                                      (SELECT MAX(y.jobstatuschangeid)
---                                                         FROM extension.jobstatuschange_t y
---                                                        WHERE y.jobid = jsc.jobid
---                                    AND y.effectivestartdate = jsc.statusdate and y.mostrecent='Y')) tostatus
-                                                                 
+                                              jsc.statusname
+                                                  tostatus
                                          FROM extension.jobstatuschange_t jsc
-                                    --    WHERE TRUNC(jsc.effectivestartdate) BETWEEN ld_start AND ld_end        by sri  oct2,2026
-                                     WHERE TRUNC(jsc.effectiveenddate) BETWEEN ld_start AND ld_end
+                                        WHERE TRUNC(jsc.effectivestartdate) BETWEEN ld_start AND ld_end
                                           AND jsc.statusname IN ('CANCEL','WTHDRN','NREN','AUTREV','VOIDED','DENIED')  -- CHANGES MADE FOR NON ACTIVE STATUS
-                                  --   ORDER BY jsc.jobid, effectivestartdate) y                  by sri  oct 2
-                                   ORDER BY jsc.jobid, effectiveenddate) y
+                                     ORDER BY jsc.jobid, effectivestartdate) y
                               WHERE def IN ('j_LicenseType', 'o_PrimaryLicenseType')
                              UNION
                              SELECT CASE api.pkg_columnquery.VALUE(slt.fromobjectid, 'ObjectDefName')
@@ -95,28 +90,15 @@ BEGIN
                                               WHERE x.relationshipid = slt.relationshipid
                                                 AND x.effectiveenddate = slt.effectivestartdate))
                                         fromstatus,
-                                  slt.statusname   tostatus,
-                           
-                                
-                                
---                                  (SELECT statusname
---                                                 FROM extension.jobstatuschange_t ssh3
---                                                WHERE ssh3.jobstatuschangeid =
---                                                      (SELECT MAX(y.jobstatuschangeid)
---                                                         FROM extension.jobstatuschange_t y
---                                                        WHERE y.jobid = jsc.jobid
---                                    AND y.effectivestartdate = ssh3.statusdate and y.mostrecent='Y')) tostatus,                                    
-                                    
-                                
+                                    slt.statusname
+                                        tostatus,
                                     CASE api.pkg_columnquery.VALUE(slt.fromobjectid, 'ObjectDefName')
                                         WHEN 'o_PrimaryLicenseType' THEN 'App'
                                         ELSE 'Lic'
                                     END
                                         licapp
                                FROM sitespecific.sltstatuschange_t slt
-                             WHERE TRUNC(slt.effectivestartdate) BETWEEN ld_start AND ld_end   --   by sri oct 2
-    --  WHERE TRUNC(slt.effectiveenddate) BETWEEN ld_start AND ld_end
-
+                              WHERE TRUNC(slt.effectivestartdate) BETWEEN ld_start AND ld_end
                                 AND slt.statusname  IN ('CANCEL','WTHDRN','NREN','AUTREV','VOIDED','DENIED')))  -- Changes made by sri for non active status.
             SELECT    license_num
                    || ',"'
@@ -147,7 +129,7 @@ BEGIN
                     ORDER BY
                         1
                    --     6,
-                     --   2                              By sri on Oct 2 2026
+                      --  2
                      --   7,
                     --    5
                         ))
