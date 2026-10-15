@@ -117,21 +117,7 @@ BEGIN
                       FROM mart.licensetype lt
                            JOIN jsc
                            ON jsc.jobid = lt.objectid
-                    UNION
-                    SELECT LPAD(licensenumber, 6)                          license_num,
-                           jsc.ltcode                                      license_type_code,
-                           jsc.fromstatus,
-                           jsc.tostatus
-                          
-                      FROM mart.applictype a
-                           JOIN jsc
-                           ON jsc.jobid = a.objectid
-                    ORDER BY
-                        1
-                   --     6,
-                      --  2
-                     --   7,
-                    --    5
+                 
                         ))
     LOOP
         lv_csv_row   :=
