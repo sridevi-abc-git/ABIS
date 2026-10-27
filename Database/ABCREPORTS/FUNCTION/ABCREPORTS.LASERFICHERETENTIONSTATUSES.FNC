@@ -113,9 +113,9 @@ BEGIN
                            jsc.fromstatus,
                            jsc.tostatus
                          
-                      FROM mart.licensetype lt
+                      FROM MART.LICENSE l
                            JOIN jsc
-                           ON jsc.jobid = lt.objectid
+                           ON jsc.jobid = l.objectid
                  
                         ))
     LOOP
