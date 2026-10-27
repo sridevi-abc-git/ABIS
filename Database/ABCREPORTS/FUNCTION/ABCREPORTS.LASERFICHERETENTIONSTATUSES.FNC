@@ -48,9 +48,7 @@ BEGIN
                                               api.pkg_columnquery.VALUE(jsc.jobid, 'ObjectDefName')
                                                   def,
                                               api.pkg_columnquery.VALUE(jsc.jobid, 'LicenseTypeCode')
-                                                  ltcode,
-                                              'Primary'
-                                                  staticlabel,
+                                                  ltcode,                                             
                                               jsc.effectivestartdate,
                                               (SELECT statusname
                                                  FROM extension.jobstatuschange_t ssh2
@@ -66,51 +64,52 @@ BEGIN
                                         WHERE TRUNC(jsc.effectivestartdate) BETWEEN ld_start AND ld_end
                                           AND jsc.statusname IN ('CANCEL','WTHDRN','NREN','AUTREV','VOIDED','DENIED')  -- CHANGES MADE FOR NON ACTIVE STATUS
                                      ORDER BY jsc.jobid, effectivestartdate) y
-                              WHERE def IN ('j_LicenseType', 'o_PrimaryLicenseType')
-                             UNION
-                             SELECT CASE api.pkg_columnquery.VALUE(slt.fromobjectid, 'ObjectDefName')
-                                        WHEN 'o_PrimaryLicenseType' THEN
-                                            api.pkg_columnquery.numericvalue(slt.fromobjectid, 'ApplicationObjectId')
-                                        ELSE
-                                            slt.fromobjectid
-                                    END
-                                        jobid,
-                                    NULL
-                                        def,
-                                    api.pkg_columnquery.VALUE(slt.toobjectid, 'LicenseTypeCode')
-                                        sltcode,
-                                    'Secondary'
-                                        staticlabel,
-                                    slt.effectivestartdate,
-                                    (SELECT statusname
-                                       FROM sitespecific.sltstatuschange_t ssh2
-                                      WHERE ssh2.sltstatuschangeid =
-                                            (SELECT MAX(x.sltstatuschangeid)
-                                               FROM sitespecific.sltstatuschange_t x
-                                              WHERE x.relationshipid = slt.relationshipid
-                                                AND x.effectiveenddate = slt.effectivestartdate))
-                                        fromstatus,
-                                    slt.statusname
-                                        tostatus,
-                                    CASE api.pkg_columnquery.VALUE(slt.fromobjectid, 'ObjectDefName')
-                                        WHEN 'o_PrimaryLicenseType' THEN 'App'
-                                        ELSE 'Lic'
-                                    END
-                                        licapp
-                               FROM sitespecific.sltstatuschange_t slt
-                              WHERE TRUNC(slt.effectivestartdate) BETWEEN ld_start AND ld_end
-                                AND slt.statusname  IN ('CANCEL','WTHDRN','NREN','AUTREV','VOIDED','DENIED')))  -- Changes made by sri for non active status.
+                              WHERE def IN ('j_License')
+--                             UNION
+--                             SELECT CASE api.pkg_columnquery.VALUE(slt.fromobjectid, 'ObjectDefName')
+--                                        WHEN 'o_PrimaryLicenseType' THEN
+--                                            api.pkg_columnquery.numericvalue(slt.fromobjectid, 'ApplicationObjectId')
+--                                        ELSE
+--                                            slt.fromobjectid
+--                                    END
+--                                        jobid,
+--                                    NULL
+--                                        def,
+--                                    api.pkg_columnquery.VALUE(slt.toobjectid, 'LicenseTypeCode')
+--                                        sltcode,
+--                                    'Secondary'
+--                                        staticlabel,
+--                                    slt.effectivestartdate,
+--                                    (SELECT statusname
+--                                       FROM sitespecific.sltstatuschange_t ssh2
+--                                      WHERE ssh2.sltstatuschangeid =
+--                                            (SELECT MAX(x.sltstatuschangeid)
+--                                               FROM sitespecific.sltstatuschange_t x
+--                                              WHERE x.relationshipid = slt.relationshipid
+--                                                AND x.effectiveenddate = slt.effectivestartdate))
+--                                        fromstatus,
+--                                    slt.statusname
+--                                        tostatus,
+--                                    CASE api.pkg_columnquery.VALUE(slt.fromobjectid, 'ObjectDefName')
+--                                        WHEN 'o_PrimaryLicenseType' THEN 'App'
+--                                        ELSE 'Lic'
+--                                    END
+--                                        licapp
+--                               FROM sitespecific.sltstatuschange_t slt
+--                              WHERE TRUNC(slt.effectivestartdate) BETWEEN ld_start AND ld_end
+--                                AND slt.statusname  IN ('CANCEL','WTHDRN','NREN','AUTREV','VOIDED','DENIED')
+))  -- Changes made by sri for non active status.
             SELECT    license_num
                    || ',"'
-                   || license_type_code
+                   || effectivestartdate
                    || '","'
                    || fromstatus
                    || '","'
                    || tostatus                  
                
                        info
-              FROM (SELECT LPAD(licensenumber, 6)                                       license_num,
-                           jsc.ltcode                                                   license_type_code,
+              FROM (SELECT LPAD(licensenumber, 6)        license_num,
+                           jsc.effectivestartdate        effectivestartdate,
                            jsc.fromstatus,
                            jsc.tostatus
                          
