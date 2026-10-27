@@ -68,7 +68,7 @@ BEGIN
                            
 )
 )  -- Changes made by sri for non active status.
-            SELECT    license_num
+            SELECT   licensenum
                    || ',"'
                    || effectivestartdate
                    || '","'
@@ -77,7 +77,7 @@ BEGIN
                    || tostatus                  
                
                        info
-              FROM (SELECT  license_num,
+              FROM (SELECT  licensenum,
                            jsc.effectivestartdate        effectivestartdate,
                            jsc.fromstatus,
                            jsc.tostatus
