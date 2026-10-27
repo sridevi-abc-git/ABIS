@@ -47,8 +47,8 @@ BEGIN
                                FROM (  SELECT jobid,
                                               api.pkg_columnquery.VALUE(jsc.jobid, 'ObjectDefName')
                                                   def,
-                                              api.pkg_columnquery.VALUE(jsc.jobid, 'LicenseTypeCode')
-                                                  ltcode,                                             
+                                              api.pkg_columnquery.VALUE(jsc.jobid, 'LicenseNumber')
+                                                  licensenum,                                             
                                               jsc.effectivestartdate,
                                               (SELECT statusname
                                                  FROM extension.jobstatuschange_t ssh2
@@ -77,7 +77,7 @@ BEGIN
                    || tostatus                  
                
                        info
-              FROM (SELECT LPAD(licensenumber, 6)        license_num,
+              FROM (SELECT  license_num,
                            jsc.effectivestartdate        effectivestartdate,
                            jsc.fromstatus,
                            jsc.tostatus
