@@ -115,7 +115,7 @@ BEGIN
                          
                       FROM MART.LICENSE l
                            JOIN jsc
-                           ON jsc.jobid = l.objectid
+                           ON jsc.jobid = l.JOBID
                  
                         ))
     LOOP
