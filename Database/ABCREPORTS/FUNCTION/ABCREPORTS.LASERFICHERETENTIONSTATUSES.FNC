@@ -68,7 +68,10 @@ BEGIN
                            
 )
 )  -- Changes made by sri for non active status.
-            SELECT   licensenum
+            SELECT 
+              CEIL(ROW_NUMBER() OVER (ORDER BY licensenum) / 700) AS excel_page_num,   --added by sri on Nov 2nd for pagination.
+            
+                licensenum
                    || ',"'
                    || effectivestartdate
                    || '","'
@@ -85,6 +88,8 @@ BEGIN
                       FROM MART.LICENSE l
                            JOIN jsc
                            ON jsc.jobid = l.JOBID
+                            ORDER BY
+                        1
                  
                         ))
     LOOP
