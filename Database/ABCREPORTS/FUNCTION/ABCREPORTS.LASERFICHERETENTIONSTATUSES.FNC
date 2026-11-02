@@ -70,10 +70,6 @@ BEGIN
 )  -- Changes made by sri for non active status.
            
 SELECT 
-    CEIL(ROWNUM / 700) AS SHEET_GROUP
-   -- t.*
-FROM (
-        SELECT 
                       licensenum
                    || ',"'
                    || effectivestartdate
@@ -97,8 +93,8 @@ FROM (
                         1
                  
                         ))
-                        )
-                         --t --added ABCINNOVATION 2 nd.
+                       
+                        
     LOOP
         lv_csv_row   :=
                REGEXP_REPLACE(rec.info, '[[:cntrl:]]', '')
