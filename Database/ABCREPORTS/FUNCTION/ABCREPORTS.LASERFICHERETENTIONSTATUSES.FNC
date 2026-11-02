@@ -69,7 +69,7 @@ BEGIN
 )
 )  -- Changes made by sri for non active status.
             SELECT 
-              CEIL(ROW_NUMBER() OVER (ORDER BY licensenum) / 700) AS excel_page_num,   --added by sri on Nov 2nd for pagination.
+             
             
                 licensenum
                    || ',"'
@@ -80,7 +80,9 @@ BEGIN
                    || tostatus                  
                
                        info
-              FROM (SELECT  licensenum,
+              FROM (SELECT 
+               CEIL(ROW_NUMBER() OVER (ORDER BY licensenum) / 700) AS excel_page_num,   --added by sri on Nov 2nd for pagination.
+                            licensenum,
                            jsc.effectivestartdate        effectivestartdate,
                            jsc.fromstatus,
                            jsc.tostatus
