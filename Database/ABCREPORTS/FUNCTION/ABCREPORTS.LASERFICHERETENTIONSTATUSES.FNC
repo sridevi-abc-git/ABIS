@@ -68,10 +68,13 @@ BEGIN
                            
 )
 )  -- Changes made by sri for non active status.
-            SELECT 
-             
-            
-                licensenum
+           
+SELECT 
+    CEIL(ROWNUM / 65000) AS SHEET_GROUP,
+    t.*
+FROM (
+        SELECT 
+                      licensenum
                    || ',"'
                    || effectivestartdate
                    || '","'
@@ -81,7 +84,7 @@ BEGIN
                
                        info
               FROM (SELECT 
-               CEIL(ROW_NUMBER() OVER (ORDER BY licensenum) / 700) AS excel_page_num,   --added by sri on Nov 2nd for pagination.
+              -- CEIL(ROW_NUMBER() OVER (ORDER BY licensenum) / 700) AS excel_page_num,   --added by sri on Nov 2nd for pagination.
                             licensenum,
                            jsc.effectivestartdate        effectivestartdate,
                            jsc.fromstatus,
@@ -94,6 +97,8 @@ BEGIN
                         1
                  
                         ))
+                        )
+                         --t --added ABCINNOVATION 2 nd.
     LOOP
         lv_csv_row   :=
                REGEXP_REPLACE(rec.info, '[[:cntrl:]]', '')
