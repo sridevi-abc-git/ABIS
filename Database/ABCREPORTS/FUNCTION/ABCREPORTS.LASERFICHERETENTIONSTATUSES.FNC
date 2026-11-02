@@ -70,8 +70,8 @@ BEGIN
 )  -- Changes made by sri for non active status.
            
 SELECT 
-    CEIL(ROWNUM / 65000) AS SHEET_GROUP,
-    t.*
+    CEIL(ROWNUM / 700) AS SHEET_GROUP
+   -- t.*
 FROM (
         SELECT 
                       licensenum
