@@ -71,20 +71,20 @@ BEGIN
            
 SELECT 
                       licensenum
-                   || ',"'
-                   || effectivestartdate
-                   || '","'
+                   || ',"'                
                    || fromstatus
                    || '","'
-                   || tostatus                  
+                   || tostatus   
+                   || '","'
+                   || effectivestartdate               
                
                        info
               FROM (SELECT 
               -- CEIL(ROW_NUMBER() OVER (ORDER BY licensenum) / 700) AS excel_page_num,   --added by sri on Nov 2nd for pagination.
-                            licensenum,
-                           jsc.effectivestartdate        effectivestartdate,
+                            licensenum,                          
                            jsc.fromstatus,
-                           jsc.tostatus
+                           jsc.tostatus,
+                            jsc.effectivestartdate        effectivestartdate
                          
                       FROM MART.LICENSE l
                            JOIN jsc
