@@ -71,12 +71,12 @@ BEGIN
            
 SELECT 
                       licensenum
-                   || ',"'                
+                   || ',"'
                    || fromstatus
                    || '","'
-                   || tostatus   
+                   || tostatus
                    || '","'
-                   || effectivestartdate               
+                   || effectivestartdate                
                
                        info
               FROM (SELECT 
@@ -84,7 +84,7 @@ SELECT
                             licensenum,                          
                            jsc.fromstatus,
                            jsc.tostatus,
-                            jsc.effectivestartdate        effectivestartdate
+                           jsc.effectivestartdate        effectivestartdate
                          
                       FROM MART.LICENSE l
                            JOIN jsc
