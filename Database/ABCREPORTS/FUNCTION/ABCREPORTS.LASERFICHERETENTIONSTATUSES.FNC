@@ -81,7 +81,7 @@ SELECT
                        info
               FROM (SELECT 
               -- CEIL(ROW_NUMBER() OVER (ORDER BY licensenum) / 700) AS excel_page_num,   --added by sri on Nov 2nd for pagination.
-                            licensenum,                          
+                          distinct(licensenum),                          
                            jsc.fromstatus,
                            jsc.tostatus,
                            jsc.effectivestartdate        effectivestartdate
