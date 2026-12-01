@@ -44,11 +44,9 @@ BEGIN
                 AS
                     (SELECT *
                        FROM (SELECT y.*, CASE def WHEN 'j_Application' THEN 'App' ELSE 'Lic' END licapp
-                               FROM (  SELECT jobid,
-                                              api.pkg_columnquery.VALUE(jsc.jobid, 'ObjectDefName')
-                                                  def,
-                                              api.pkg_columnquery.VALUE(jsc.jobid, 'LicenseNumber')
-                                                  licensenum,                                             
+                               FROM (  SELECT jobid, api.pkg_columnquery.VALUE(jsc.jobid, 'ObjectDefName')def,
+                                             api.pkg_columnquery.VALUE(jsc.jobid, 'LicenseNumber')
+                                                licensenum,                                             
                                               jsc.effectivestartdate,
                                               (SELECT statusname
                                                  FROM extension.jobstatuschange_t ssh2
@@ -70,7 +68,7 @@ BEGIN
 )  -- Changes made by sri for non active status.
            
 SELECT 
-                    distinct(licensenum)
+                    DISTINCT(licensenum)
                    || ',"'
                    || fromstatus
                    || '","'
@@ -81,7 +79,7 @@ SELECT
                        info
               FROM (SELECT 
               -- CEIL(ROW_NUMBER() OVER (ORDER BY licensenum) / 700) AS excel_page_num,   --added by sri on Nov 2nd for pagination.
-                            distinct(licensenum),                          
+                            DISTINCT(licensenum),                          
                            jsc.fromstatus,
                            jsc.tostatus,
                            jsc.effectivestartdate        effectivestartdate
