@@ -38,62 +38,42 @@ BEGIN
 
     p_parms.upd_value('REPORT_DATE', TO_CHAR(SYSDATE, 'MM/DD/YYYY HH:MI PM'));
 
-    FOR rec
-        IN (WITH
-                jsc
-                AS
-                    (SELECT *
-                       FROM (SELECT y.*, CASE def WHEN 'j_Application' THEN 'App' ELSE 'Lic' END licapp
-                               FROM (  SELECT jobid, api.pkg_columnquery.VALUE(jsc.jobid, 'ObjectDefName')def,
-                                             api.pkg_columnquery.VALUE(jsc.jobid, 'LicenseNumber')
-                                                licensenum,                                             
-                                              jsc.effectivestartdate,
-                                              (SELECT statusname
-                                                 FROM extension.jobstatuschange_t ssh2
-                                                WHERE ssh2.jobstatuschangeid =
-                                                      (SELECT MAX(x.jobstatuschangeid)
-                                                         FROM extension.jobstatuschange_t x
-                                                        WHERE x.jobid = jsc.jobid
-                                                          AND x.effectiveenddate = jsc.effectivestartdate))
-                                                  fromstatus,
-                                              jsc.statusname
-                                                  tostatus
-                                         FROM extension.jobstatuschange_t jsc
-                                        WHERE TRUNC(jsc.effectivestartdate) BETWEEN ld_start AND ld_end
-                                          AND jsc.statusname IN ('CANCEL','WTHDRN','NREN','AUTREV','VOIDED','DENIED')  -- CHANGES MADE FOR NON ACTIVE STATUS
-                                     ORDER BY jsc.jobid, effectivestartdate) y
-                              WHERE def IN ('j_License')
-                           
+FOR rec IN (
+    WITH jsc AS (
+        SELECT jsc.jobid,
+               api.pkg_columnquery.VALUE(jsc.jobid, 'LicenseNumber') licensenum,
+               (SELECT ssh2.statusname
+                  FROM extension.jobstatuschange_t ssh2
+                 WHERE ssh2.jobstatuschangeid =
+                       (SELECT MAX(x.jobstatuschangeid)
+                          FROM extension.jobstatuschange_t x
+                         WHERE x.jobid = jsc.jobid
+                           AND x.effectiveenddate = jsc.effectivestartdate)) fromstatus,
+               jsc.statusname tostatus,
+               jsc.effectivestartdate
+          FROM extension.jobstatuschange_t jsc
+         WHERE TRUNC(jsc.effectivestartdate) BETWEEN ld_start AND ld_end
+           AND jsc.statusname IN ('CANCEL','WTHDRN','NREN','AUTREV','VOIDED','DENIED')
+           AND api.pkg_columnquery.VALUE(jsc.jobid, 'ObjectDefName') = 'j_License'
+    ),
+    ranked AS (
+        SELECT jsc.*,
+               ROW_NUMBER() OVER (PARTITION BY jsc.licensenum
+                                  ORDER BY jsc.effectivestartdate DESC, jsc.jobid DESC) rn
+          FROM jsc
+          JOIN mart.license l
+            ON l.jobid = jsc.jobid
+    )
+    SELECT licensenum
+           || ',"' || fromstatus
+           || '","' || tostatus
+           || '","' || TO_CHAR(effectivestartdate, 'MM/DD/YYYY HH:MI:SS AM')
+           || '"' info
+      FROM ranked
+     WHERE rn = 1
+     ORDER BY licensenum
 )
-)  -- Changes made by sri for non active status.
-           
-SELECT 
-                    DISTINCT(licensenum)
-                   || ',"'
-                   || fromstatus
-                   || '","'
-                   || tostatus
-                   || '","'
-                   || effectivestartdate                
-               
-                       info
-              FROM (SELECT 
-              -- CEIL(ROW_NUMBER() OVER (ORDER BY licensenum) / 700) AS excel_page_num,   --added by sri on Nov 2nd for pagination.
-                            DISTINCT(licensenum),                          
-                           jsc.fromstatus,
-                           jsc.tostatus,
-                           jsc.effectivestartdate        effectivestartdate
-                         
-                      FROM MART.LICENSE l
-                           JOIN jsc
-                           ON jsc.jobid = l.JOBID
-                            ORDER BY
-                        1
-                 
-                        ))
-                       
-                        
-    LOOP
+LOOP
         lv_csv_row   :=
                REGEXP_REPLACE(rec.info, '[[:cntrl:]]', '')
             || CHR(13)
