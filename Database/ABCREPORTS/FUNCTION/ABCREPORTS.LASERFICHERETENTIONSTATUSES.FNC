@@ -70,7 +70,7 @@ BEGIN
 )  -- Changes made by sri for non active status.
            
 SELECT 
-                      licensenum
+                    distinct(licensenum)
                    || ',"'
                    || fromstatus
                    || '","'
