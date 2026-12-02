@@ -72,7 +72,7 @@ FOR rec IN (
            || '"' info
       FROM ranked
      WHERE rn = 1
-     ORDER BY licensenum
+     ORDER BY 1
 )
 LOOP
         lv_csv_row   :=
