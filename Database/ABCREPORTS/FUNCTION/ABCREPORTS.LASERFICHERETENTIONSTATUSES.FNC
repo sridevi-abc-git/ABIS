@@ -42,6 +42,7 @@ FOR rec IN (
     WITH jsc AS (
         SELECT jsc.jobid,
                api.pkg_columnquery.VALUE(jsc.jobid, 'LicenseNumber') licensenum,
+               jsc.effectivestartdate,
                (SELECT ssh2.statusname
                   FROM extension.jobstatuschange_t ssh2
                  WHERE ssh2.jobstatuschangeid =
@@ -49,8 +50,8 @@ FOR rec IN (
                           FROM extension.jobstatuschange_t x
                          WHERE x.jobid = jsc.jobid
                            AND x.effectiveenddate = jsc.effectivestartdate)) fromstatus,
-               jsc.statusname tostatus,
-               jsc.effectivestartdate
+               jsc.statusname tostatus
+               
           FROM extension.jobstatuschange_t jsc
          WHERE TRUNC(jsc.effectivestartdate) BETWEEN ld_start AND ld_end
            AND jsc.statusname IN ('CANCEL','WTHDRN','NREN','AUTREV','VOIDED','DENIED')
