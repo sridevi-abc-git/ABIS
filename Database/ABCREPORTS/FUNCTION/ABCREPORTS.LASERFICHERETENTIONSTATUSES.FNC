@@ -60,7 +60,7 @@ FOR rec IN (
     ranked AS (
         SELECT jsc.*,
                ROW_NUMBER() OVER (PARTITION BY jsc.licensenum
-                                  ORDER BY jsc.effectivestartdate DESC, jsc.jobid DESC) rn
+                                  ORDER BY jsc.effectivestartdate DESC) rn
           FROM jsc
           JOIN mart.license l
             ON l.jobid = jsc.jobid
