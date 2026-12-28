@@ -6467,7 +6467,7 @@ IS
         END IF;
                 ---- 12/28/2026 -Sri  -Find all Issue Caterer/Event Auths by Catering or event
         IF a_cateringorevent IS NOT NULL THEN 
-           extension.pkg_cxproceduralsearch.searchbyindex('SubmittedDate',a_cateringorevent, a_cateringorevent);
+           extension.pkg_cxproceduralsearch.searchbyindex('CateringOrEvent',a_cateringorevent, a_cateringorevent);
         END IF;
 
         ---- 06/22/2026 -Sri  -Find all Issue Caterer/Event Auths by Submitted Date 
