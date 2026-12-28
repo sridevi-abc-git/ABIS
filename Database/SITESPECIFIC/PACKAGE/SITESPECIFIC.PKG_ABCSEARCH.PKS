@@ -1,4 +1,4 @@
-CREATE OR REPLACE PACKAGE SITESPECIFIC.pkg_abcsearch
+CREATE OR REPLACE PACKAGE SITESPECIFIC."PKG_ABCSEARCH" 
 IS
     -- **************************************************************************
     -- File:        PKG_ABCSEARCH.pks
@@ -9,7 +9,7 @@ IS
     -- Last Changed By:  $Author: TLord $
     --
     -- Note: Changed in dev environment on 2021-12-09 by Samuel Fehr.
-    --       See history below.   
+    --       See history below.
     --
     -- Description:
     --
@@ -18,11 +18,11 @@ IS
     -----------------------------------------------------------------------------
     --    Date                  Comment
     -- 08/16/2018 TJL         	Initial Check-in
-    -- 03/08/2018 TJL 			WO13579  Added missing procedure for P12A	
-  	-- 10/17/2018 NW 			W0 15584 Truncated SSN causes search problem in FINDPERSON. 
+    -- 03/08/2018 TJL 			WO13579  Added missing procedure for P12A
+  	-- 10/17/2018 NW 			W0 15584 Truncated SSN causes search problem in FINDPERSON.
     --                          Changed a_socialsecuritynumber to VARCHAR2, original declared as NUMERIC
-    -- 12/10/2018 NW            Delete changes made for WO13579 	
-    -- 03/15/2019 PK            WO 13953 Added Search Functionality For Impact Inspections    
+    -- 12/10/2018 NW            Delete changes made for WO13579
+    -- 03/15/2019 PK            WO 13953 Added Search Functionality For Impact Inspections
 	-- 07/24/2019 TJL  WO 17980 Added new search procedure findpaymenttransunearned
     -- 12/09/2021 SF(CX)        Added wrapper procedure for findpaymenttransunearned so it can be used by the new StaffUI system.
     -- 05/01/2024 PK   WO35704  Added LSPID to search screen Caterer/Event Auth Search
@@ -652,6 +652,7 @@ IS
         a_licensenumber              VARCHAR2,
         a_licenseenames              VARCHAR2,
         a_lspid                      VARCHAR2,
+        a_cateringorevent            VARCHAR2,       -- added by sri
         a_submitteddate              DATE,                   --added by sri
         a_dateofeventfrom            DATE,
         a_dateofeventto              DATE,
@@ -666,7 +667,7 @@ IS
      * FindInspection() -- PUBLIC
      *   This procedure finds all the Impact Inspection based on the specified criteria
      * Created 01/28/2019 By Pawanjit Kaur WO 13953 Added Search Functionality For Impact Inspections
- **************************************************************************************************/         
+ **************************************************************************************************/
      PROCEDURE findinspection(
         a_office                     NUMBER,
         a_inspectionnumber           VARCHAR2,
