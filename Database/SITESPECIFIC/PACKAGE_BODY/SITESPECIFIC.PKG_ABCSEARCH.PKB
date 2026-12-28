@@ -6416,7 +6416,7 @@ IS
                                   NULL,
                                   a_licenseenames,
                                   NULL,
-                                  NULL,   --added by sri 28dec26
+                               --   NULL,   --added by sri 28dec26
                                   NULL,
                                   NULL,
                                   NULL,
@@ -6500,7 +6500,7 @@ IS
         findlicenseandapplication(NULL,
                                   NULL,
                                   NULL,
-                                  NULL,  --added by sri
+                                --  NULL,  --added by sri
                                 --  NULL,                  --Added OBJECTCREATEDBYUSER sri for Submitted date
                                   a_eventlocationaddressline1,
                                   a_eventlocationaddressline2,
