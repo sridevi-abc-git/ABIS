@@ -6392,7 +6392,7 @@ IS
     PROCEDURE findcaterereventauths(a_licensenumber              VARCHAR2,
                                     a_licenseenames              VARCHAR2,
                                     a_lspid                      VARCHAR2,
-                                    a_cateringorevent            VARCHAR2,    --added by sri
+                                  --  a_cateringorevent            VARCHAR2,    --added by sri
                                     a_submitteddate              DATE,   --added by sri
                                     a_dateofeventfrom            DATE,
                                     a_dateofeventto              DATE,
@@ -6466,9 +6466,9 @@ IS
             extension.pkg_cxproceduralsearch.searchbyindex('LSPId', a_lspid, NULL, TRUE);
         END IF;
                 ---- 12/28/2026 -Sri  -Find all Issue Caterer/Event Auths by Catering or event
-        IF a_cateringorevent IS NOT NULL THEN 
-           extension.pkg_cxproceduralsearch.searchbyindex('CateringOrEvent',a_cateringorevent, a_cateringorevent);
-        END IF;
+--        IF a_cateringorevent IS NOT NULL THEN 
+--           extension.pkg_cxproceduralsearch.searchbyindex('CateringOrEvent',a_cateringorevent, a_cateringorevent);
+--        END IF;
 
         ---- 06/22/2026 -Sri  -Find all Issue Caterer/Event Auths by Submitted Date 
         IF a_submitteddate IS NOT NULL THEN 
@@ -6567,7 +6567,7 @@ IS
         IF (a_licensenumber IS NOT NULL
          OR a_licenseenames IS NOT NULL
          OR a_lspid IS NOT NULL
-         OR a_cateringorevent IS NOT NULL
+      --   OR a_cateringorevent IS NOT NULL
          OR a_submitteddate IS NOT NULL        --Added  sri submitted date
          OR a_dateofeventfrom IS NOT NULL
          OR a_dateofeventto IS NOT NULL)
