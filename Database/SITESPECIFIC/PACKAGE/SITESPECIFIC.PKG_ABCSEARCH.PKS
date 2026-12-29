@@ -652,7 +652,6 @@ IS
         a_licensenumber              VARCHAR2,
         a_licenseenames              VARCHAR2,
         a_lspid                      VARCHAR2,
-     --   a_cateringorevent            VARCHAR2,       -- added by sri
         a_submitteddate              DATE,                   --added by sri
         a_dateofeventfrom            DATE,
         a_dateofeventto              DATE,
