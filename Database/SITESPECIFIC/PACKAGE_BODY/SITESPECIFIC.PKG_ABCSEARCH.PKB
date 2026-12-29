@@ -1,4 +1,4 @@
-CREATE OR REPLACE PACKAGE BODY SITESPECIFIC."PKG_ABCSEARCH" 
+CREATE OR REPLACE PACKAGE BODY SITESPECIFIC.pkg_abcsearch
 IS
     -- **************************************************************************
     -- File:        PKG_ABCSEARCH.pkb
@@ -39,7 +39,7 @@ IS
     -- 04/13/2026  Sridevi   1037    ABIS LicenseType Search - Adding Address Line 2 tp Procedure FindLienseType
     -- 04/17/2026  Sridevi   1037    ABIS OneDayLicenseSearch - Adding Address Line 2 tp Procedure FindOneDayLiense
     -- 04/20/2026  Sridevi   1037    ABIS Caterer/EventAuth - Adding Address Line 2 tp Procedure findcaterereventauths
-
+ 
     -- **************************************************************************
 
     ---------------------------------------------------------
@@ -2270,7 +2270,7 @@ IS
         --  remove payments that are not associated with this license number.  Search will
         --  return payment that the passed in license number is part of the payment license
         --  number. Passed in license number 123 will have payment records from license
-        --  numbers 123, 601123, 1230, 12300, 123000.
+        --  numbers 123, 601123, 1230, 12300, 123000.  
         --    Search acts like a like search (LicenseNumber LIKE '%123%')
         FOR rec IN (SELECT u.objectid, api.pkg_columnquery.VALUE(u.objectid, 'dup_LicenseNumber') dup_licensenumber
                       FROM TABLE(t_unfilteredobjects) u)
@@ -5110,14 +5110,14 @@ IS
     END findpaymenttransunearned;
 
 
-    /**************************************************************************************************
+  /**************************************************************************************************
         * FindPerson() -- PUBLIC
         *   Search for Person Objects
         **************************************************************************************************/
-    PROCEDURE findperson(a_name                       VARCHAR2,
-                         a_birthdate                  DATE,
+      PROCEDURE findperson(a_name                       VARCHAR2,
+                         a_birthdate                  DATE,                        
                          a_socialsecuritynumber       VARCHAR2,  -- W0 15584
-                         a_addressline1               VARCHAR2,
+                         a_addressline1               VARCHAR2,  
                          a_addressline2               VARCHAR2,                       
                          a_uscity                     VARCHAR2,
                          a_usstate                    VARCHAR2,
@@ -5134,11 +5134,11 @@ IS
         t_overridesearchlimit   := NVL(a_overridesearchlimit, 'N');
         a_objects               := api.udt_objectlist();
         t_unfilteredobjects     := api.udt_objectlist();
-        t_findperson            := api.pkg_constantquery.VALUE('FINDPERSON');
-
+        t_findperson            := api.pkg_constantquery.VALUE('FINDPERSON');        
+      
 
         extension.pkg_cxproceduralsearch.initializesearch('o_Person');
-
+        
         IF  
            a_name   IS NOT NULL  
         OR a_socialsecuritynumber IS NOT NULL 
@@ -5146,10 +5146,10 @@ IS
         OR a_addressline1 IS NOT NULL
         OR a_addressline2 IS NOT NULL                            ----added by sri
         OR a_keywords     IS NOT NULL 
-
+        
     THEN
-        extension.pkg_cxproceduralsearch.searchbykeywords(   a_name
-                                                          || '%');
+        extension.pkg_cxproceduralsearch.searchbykeywords(a_name
+                                                          || '%');                                                         
         extension.pkg_cxproceduralsearch.searchbyindex('SocialSecurityNumber',
                                                        a_socialsecuritynumber,
                                                        NULL,
@@ -5157,27 +5157,27 @@ IS
         extension.pkg_cxproceduralsearch.searchbyindex('BirthDate', a_birthdate, a_birthdate);
          extension.pkg_cxproceduralsearch.searchbyrelatedindex('Address',     ----added by sri
                                                                   'AddressLine1',
-                                                       a_addressline1,
+                                                                  a_addressline1,
                                                                   NULL,
                                                                   TRUE);
         extension.pkg_cxproceduralsearch.searchbyrelatedindex('Address',     ----added by sri
                                                                   'AddressLine2',
                                                                   a_addressline2,
                                                                   NULL,
-                                                       TRUE);
-        extension.pkg_cxproceduralsearch.filterobjects('USCity',
-                                                       a_uscity,
-                                                       a_uscity,
-                                                       TRUE);
-        extension.pkg_cxproceduralsearch.filterobjects('USState',
-                                                       a_usstate,
-                                                       a_usstate,
-                                                       FALSE);
-        extension.pkg_cxproceduralsearch.filterobjects('ZipCode',
-                                                       a_zipcode,
-                                                       a_zipcode,
-                                                       TRUE);
-        extension.pkg_cxproceduralsearch.searchbykeywords(a_keywords);
+                                                                  TRUE); 
+                      extension.pkg_cxproceduralsearch.filterobjects('USCity',
+                                                           a_uscity,
+                                                           a_uscity,
+                                                           TRUE);
+            extension.pkg_cxproceduralsearch.filterobjects('USState',
+                                                           a_usstate,
+                                                           a_usstate,
+                                                           FALSE);
+            extension.pkg_cxproceduralsearch.filterobjects('ZipCode',
+                                                           a_zipcode,
+                                                           a_zipcode,
+                                                           TRUE);
+            extension.pkg_cxproceduralsearch.searchbykeywords(a_keywords);
         ELSE
             extension.pkg_cxproceduralsearch.searchbyrelatedindex('Address',
                                                                   'USACity',
@@ -5195,7 +5195,7 @@ IS
                                                                   NULL,
                                                                   TRUE);
         END IF;                                                       
-
+                                                                  
          extension.pkg_cxproceduralsearch.searchbykeywords(a_keywords);
 
         extension.pkg_cxproceduralsearch.performsearch(t_unfilteredobjects, 'and', 'none');
@@ -5762,8 +5762,8 @@ IS
                                 a_datecompletedto            DATE,
                                 a_relatedobjectids   OUT NOCOPY api.udt_objectlist)
     IS
-        t_todolistuserid           udt_Id;
-        t_searchinguserid          udt_Id;
+        t_todolistuserid           NUMBER(9);
+        t_searchinguserid          NUMBER(9);
         t_datecompletedfrom        DATE := a_datecompletedfrom;
         t_datecompletedto          DATE := a_datecompletedto;
         t_viewableofficeidlist     udt_idlist;
@@ -5936,7 +5936,7 @@ IS
         IF api.pkg_columnquery.VALUE(a_licensetypejobid, 'LicenseTypeCode') = '75' THEN
             -- if license type 75 exclude the these license types 58,68,77
           --  t_excludeobjectlist.EXTEND(1);
-          --  t_excludeobjectlist(t_excludeobjectlist.COUNT)   := api.udt_object('7970');  --58
+          --  t_excludeobjectlist(t_excludeobjectlist.COUNT)   := api.udt_object('7970');  --58 
             t_excludeobjectlist.EXTEND(1);
             t_excludeobjectlist(t_excludeobjectlist.COUNT)   := api.udt_object('7965');  -- 68
             t_excludeobjectlist.EXTEND(1);
@@ -6382,14 +6382,14 @@ IS
         t_unfilteredobjects.delete;
     END finddishonoredpayment;
 
-    /**************************************************************************************************
+     /**************************************************************************************************
         * FindCatererEventAuths() -- PUBLIC
         *   This procedure finds all the Caterer/Event Permit Auth Processes based on the specified criteria
         * Updated 10/23/2015 by Ryan Lutz for performance
         -- 05/01/2024 PK   WO35704  Added LSPID to search screen Caterer/Event Auth Search
         --06/22/2026  Sridevi   Added Submitted Date for search screen Caterer/Event Auth Search
         **************************************************************************************************/
-    PROCEDURE findcaterereventauths(a_licensenumber              VARCHAR2,
+   PROCEDURE findcaterereventauths(a_licensenumber              VARCHAR2,
                                     a_licenseenames              VARCHAR2,
                                     a_lspid                      VARCHAR2,
                                     a_submitteddate              DATE,   --added by sri
@@ -6454,21 +6454,21 @@ IS
             t_caterereventauths.EXTEND(1);
             t_caterereventauths(t_caterereventauths.COUNT)   := api.udt_object(c.processid);
         END LOOP;
-
+        
          --Find all Issue Caterer/Event Auths by LSPID
          -- 05/01/2024 PK   WO35704  Added LSPID to search screen Caterer/Event Auth Search
          extension.pkg_cxproceduralsearch.initializesearch('p_IssueCatererEventAuth');
-
-        IF a_lspid IS NOT NULL THEN
+         
+        IF a_lspid IS NOT NULL THEN 
            -- extension.pkg_cxproceduralsearch.initializesearch('p_IssueCatererEventAuth');
             extension.pkg_cxproceduralsearch.searchbyindex('LSPId', a_lspid, NULL, TRUE);
         END IF;
-
+            
         ---- 06/22/2026 -Sri  -Find all Issue Caterer/Event Auths by Submitted Date 
         IF a_submitteddate IS NOT NULL THEN 
            extension.pkg_cxproceduralsearch.searchbyindex('SubmittedDate',a_submitteddate, a_submitteddate);
         END IF;
-
+        
         -- Find all Issue Caterer/Event Auths by date of event
 
         IF (a_dateofeventfrom IS NOT NULL
@@ -6476,7 +6476,7 @@ IS
           --  extension.pkg_cxproceduralsearch.initializesearch('p_IssueCatererEventAuth');
             extension.pkg_cxproceduralsearch.searchbyindex('DateOfEventFrom', a_dateofeventfrom, a_dateofeventto);
             extension.pkg_cxproceduralsearch.searchbyindex('DateOfEventTo', a_dateofeventfrom, a_dateofeventto);
-
+     
          end if;
             IF a_licensenumber IS NOT NULL
             OR a_licenseenames IS NOT NULL THEN
@@ -6488,7 +6488,7 @@ IS
 
         a_objects             := t_caterereventauths;
         t_caterereventauths.delete;
-
+        
 
         -- Find all Licenses and Applications based on premises address and get Caterer/Event Auths for them
         findlicenseandapplication(NULL,
@@ -6496,7 +6496,7 @@ IS
                                   NULL,
                                 --  NULL,                  --Added OBJECTCREATEDBYUSER sri for Submitted date
                                   a_eventlocationaddressline1,
-                                  a_eventlocationaddressline2,
+                                  a_eventlocationaddressline2,                                  
                                   a_eventlocationcity,
                                   a_eventlocationzip,
                                   NULL,
@@ -6526,7 +6526,7 @@ IS
                                                                   a_eventlocationaddressline1,
                                                                   NULL,
                                                                   TRUE);
-        END IF;
+         END IF;
         IF a_eventlocationaddressline2 IS NOT NULL THEN
             extension.pkg_cxproceduralsearch.searchbyrelatedindex('EventLocation',
                                                                   'AddressLine2',
